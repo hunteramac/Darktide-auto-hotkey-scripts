@@ -3,12 +3,12 @@
 SendMode("Event")
 
 #SuspendExempt
-F8::Suspend(-1)
+Delete::Suspend
 #SuspendExempt False
 
-Left::
+F9::
 {
-    while GetKeyState("Left", "P")
+    while GetKeyState("F9", "P")
     {
         ; Tap primary fire
         Click
@@ -20,21 +20,21 @@ Left::
         Send("/")
 
         ; Repeat speed
-        Sleep(0)
+        Sleep(25)
     }
 }
 
-.::
+F8::
 {
-    while GetKeyState(".", "P")
+    while GetKeyState("F8", "P")
     {
         ; Tap primary fire
         Click
 
         ; Tiny pause
-        Sleep(80)
+        Sleep(90)
 
-        ; Briefly tap forward movement key (P)
+        ; BrieflyS tap forward movement key (P)
         Send("{p down}")
         Sleep(20)
         
@@ -44,7 +44,7 @@ Left::
 
         ; Tap sprint key (/)
         Send("/")
-        Sleep(10)
+        Sleep(0)
         Send("{p up}")
 
         ; Repeat timing
