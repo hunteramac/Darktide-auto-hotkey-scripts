@@ -6,6 +6,7 @@ SendMode("Event")
 Delete::Suspend
 #SuspendExempt False
 
+; must be moving forward
 F9::
 {
     while GetKeyState("F9", "P")
@@ -24,6 +25,7 @@ F9::
     }
 }
 
+; minimal move bind
 F8::
 {
     while GetKeyState("F8", "P")
@@ -44,7 +46,7 @@ F8::
 
         ; Tap sprint key (/)
         Send("/")
-        Sleep(0)
+        Sleep(10)
         Send("{p up}")
 
         ; Repeat timing
