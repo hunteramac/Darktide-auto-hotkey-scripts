@@ -33,6 +33,6 @@ F9::
         ; Left click
         Click
 
-        Sleep(10)
+        Sleep(200)
     }
 }
