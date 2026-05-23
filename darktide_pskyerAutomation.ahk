@@ -1,4 +1,5 @@
 ﻿; Darktide Pskyer Automation
+; =========================
 ; This script automates the repetitive actions performed often while playing Pskyer class in darktide.
 ; It has two modes, inferno stave mode and regular stave mode
 ; 
@@ -9,15 +10,211 @@
 #Requires AutoHotkey v2.0
 SendMode("Event")
 
+; ======================
+; KEYBINDS
+; ======================
+
 StaveAutoPrimaryFire_Key := "F9"
 StaveAutoQuellPrimaryFire_Key := "F8"
 
-; Toggle between inferno stave mode and 'regular' stave mode.
-SwitchMode_Key := "Delete"
-
-; Used for a version of auto fire for inferno stave which minimizes forward movement.
 InfernoSprintCancel_MinSpeed_Key := "Left"
+
+SwitchMode_Key := "Delete"
+SuspendScript_Key := "F10"
 
 ; ======================
 ; HOTKEY SETUP
 ; ======================
+
+Hotkey(StaveAutoPrimaryFire_Key, StaveAutoPrimaryFire)
+Hotkey(StaveAutoQuellPrimaryFire_Key, StaveAutoQuellPrimaryFire)
+Hotkey(InfernoSprintCancel_MinSpeed_Key, InfernoSprintCancel_MinSpeed)
+
+Hotkey(SwitchMode_Key, ToggleMode)
+
+#SuspendExempt
+Hotkey(SuspendScript_Key, ToggleSuspend)
+#SuspendExempt False
+
+; ======================
+; TIMINGS
+; ======================
+
+Regular_PrimaryFire_Delay := 200
+
+Regular_QuellHold := 150
+Regular_QuellLoop := 250
+
+Inferno_QuellHold := 150
+Inferno_QuellLoop := 120
+
+Inferno_SprintCancel_Delay := 100
+Inferno_SprintCancel_Repeat := 25
+
+Inferno_MinMove_ForwardHold := 20
+
+
+; ======================
+; MODE
+; ======================
+
+MODE_REGULAR := 1
+MODE_INFERNO := 2
+
+; Default to most likely stave in use.
+CurrentMode := MODE_INFERNO
+
+; ======================
+; MODE SWITCHING
+; ======================
+
+ToggleMode(*)
+{
+    global CurrentMode
+    global MODE_REGULAR
+    global MODE_INFERNO
+
+    if (CurrentMode = MODE_REGULAR)
+    {
+        CurrentMode := MODE_INFERNO
+        SoundBeep(1200)
+    }
+    else
+    {
+        CurrentMode := MODE_REGULAR
+        SoundBeep(800)
+    }
+}
+
+ToggleSuspend(*)
+{
+    Suspend(-1)
+}
+
+
+; ======================
+; HOTKEY SETUP
+; ======================
+
+; ======================
+; PRIMARY FIRE
+; ======================
+
+StaveAutoPrimaryFire(*)
+{
+    global CurrentMode
+    global MODE_REGULAR
+    global MODE_INFERNO
+
+    global StaveAutoPrimaryFire_Key
+
+    global Regular_PrimaryFire_Delay
+    global Inferno_SprintCancel_Delay
+    global Inferno_SprintCancel_Repeat
+
+    while GetKeyState(StaveAutoPrimaryFire_Key, "P")
+    {
+        if (CurrentMode = MODE_REGULAR)
+        {
+            ; ======================
+            ; REGULAR STAVE
+            ; ======================
+
+            Click
+            Sleep(Regular_PrimaryFire_Delay)
+        }
+        else
+        {
+            ; ======================
+            ; INFERNO STAVE
+            ; ======================
+
+            Click
+
+            Sleep(Inferno_SprintCancel_Delay)
+
+            ; sprint cancel
+            Send("/")
+
+            Sleep(Inferno_SprintCancel_Repeat)
+        }
+    }
+}
+
+; ======================
+; AUTO QUELL
+; ======================
+
+StaveAutoQuellPrimaryFire(*)
+{
+    global CurrentMode
+    global MODE_REGULAR
+    global MODE_INFERNO
+
+    global StaveAutoQuellPrimaryFire_Key
+
+    global Regular_QuellHold
+    global Regular_QuellLoop
+
+    global Inferno_QuellHold
+    global Inferno_QuellLoop
+
+    while GetKeyState(StaveAutoQuellPrimaryFire_Key, "P")
+    {
+        ; quell
+        Send("{XButton2 down}")
+
+        if (CurrentMode = MODE_REGULAR)
+            Sleep(Regular_QuellHold)
+        else
+            Sleep(Inferno_QuellHold)
+
+        Send("{XButton2 up}")
+
+        ; loop timing
+        if (CurrentMode = MODE_REGULAR)
+            Sleep(Regular_QuellLoop)
+        else
+            Sleep(Inferno_QuellLoop)
+
+        ; primary fire
+        Click
+
+        Sleep(25)
+    }
+}
+
+; ======================
+; MIN MOVE INFERNO
+; ======================
+
+InfernoSprintCancel_MinSpeed(*)
+{
+    global CurrentMode
+    global MODE_INFERNO
+
+    global InfernoSprintCancel_MinSpeed_Key
+
+    global Inferno_MinMove_ForwardHold
+
+    ; only active in inferno mode
+    if (CurrentMode != MODE_INFERNO)
+        return
+
+    while GetKeyState(InfernoSprintCancel_MinSpeed_Key, "P")
+    {
+        Click
+
+        Sleep(90)
+
+        Send("{p down}")
+
+        Sleep(Inferno_MinMove_ForwardHold)
+
+        Send("/")
+
+        Sleep(10)
+
+        Send("{p up}")
+    }
+}
