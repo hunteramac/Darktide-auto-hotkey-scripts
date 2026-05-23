@@ -10,12 +10,7 @@ F8::
 {
     while GetKeyState("F8", "P")
     {
-        ; Left click
-        Click
-
-        ; Small delay
-        Sleep(25)
-
+        
         ; Hold Mouse Button 5 briefly
         Send("{XButton2 down}")
         Sleep(150)
@@ -23,6 +18,12 @@ F8::
 
         ; Delay before repeating while held
         Sleep(250)
+
+        ; Left click
+        Click
+
+        ; Small delay
+        Sleep(25)
     }
 }
 
