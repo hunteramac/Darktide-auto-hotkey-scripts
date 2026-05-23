@@ -49,7 +49,7 @@ Inferno_QuellHold := 150
 Inferno_QuellLoop := 120
 
 Inferno_SprintCancel_Delay := 100
-Inferno_SprintCancel_Repeat := 25
+Inferno_SprintCancel_Repeat := 5
 
 Inferno_MinMove_ForwardHold := 20
 
@@ -77,12 +77,22 @@ ToggleMode(*)
     if (CurrentMode = MODE_REGULAR)
     {
         CurrentMode := MODE_INFERNO
-        SoundBeep(1200)
+
+        ; Inferno = two high beeps
+        SoundBeep(1400, 100)
+        Sleep(50)
+        SoundBeep(1600, 100)
+
+        TrayTip("Darktide Psyker Script", "INFERNO STAVE MODE", 1000)
     }
     else
     {
         CurrentMode := MODE_REGULAR
-        SoundBeep(800)
+
+        ; Regular = one low beep
+        SoundBeep(800, 200)
+
+        TrayTip("Darktide Psyker Script", "REGULAR STAVE MODE", 1000)
     }
 }
 
