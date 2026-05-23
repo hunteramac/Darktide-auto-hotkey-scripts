@@ -51,7 +51,7 @@ Inferno_QuellLoop := 120
 Inferno_SprintCancel_Delay := 100
 Inferno_SprintCancel_Repeat := 5
 
-Inferno_MinMove_ForwardHold := 20
+Inferno_MinMove_ForwardHold := 5
 
 
 ; ======================
@@ -144,7 +144,7 @@ StaveAutoPrimaryFire(*)
             Sleep(Inferno_SprintCancel_Delay)
 
             ; sprint cancel
-            Send("/")
+            Send("{Blind}/")
 
             Sleep(Inferno_SprintCancel_Repeat)
         }
@@ -172,14 +172,14 @@ StaveAutoQuellPrimaryFire(*)
     while GetKeyState(StaveAutoQuellPrimaryFire_Key, "P")
     {
         ; quell
-        Send("{XButton2 down}")
+        Send("{Blind}{XButton2 down}")
 
         if (CurrentMode = MODE_REGULAR)
             Sleep(Regular_QuellHold)
         else
             Sleep(Inferno_QuellHold)
 
-        Send("{XButton2 up}")
+        Send("{Blind}{XButton2 up}")
 
         ; loop timing
         if (CurrentMode = MODE_REGULAR)
@@ -215,16 +215,16 @@ InfernoSprintCancel_MinSpeed(*)
     {
         Click
 
-        Sleep(90)
+        Sleep(70)
 
-        Send("{p down}")
+        Send("{Blind}{p down}")
 
         Sleep(Inferno_MinMove_ForwardHold)
 
-        Send("/")
+        Send("{Blind}/")
 
-        Sleep(10)
+        Sleep(5)
 
-        Send("{p up}")
+        Send("{Blind}{p up}")
     }
 }
