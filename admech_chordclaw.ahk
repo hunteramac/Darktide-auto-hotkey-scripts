@@ -2,24 +2,6 @@
 #Requires AutoHotkey v2.0
 SendMode("Event")
 
-
-; tech to try and normalize using chordclaw on button 3
-$3::
-{
-    ; small press buffer (filters accidental taps)
-    Sleep(40)
-
-    Send("{Blind}{3 down}")
-}
-
-$3 up::
-{
-    ; small release buffer (prevents early cancel)
-    Sleep(40)
-
-    Send("{Blind}{3 up}")
-}
-
 ; Chord claw tech to infintely use ability
 
 F8::
@@ -53,3 +35,68 @@ F9::
     Send("{Blind}{3 up}")
     Send("{Blind}{/ up}")
 }
+
+; Make button 3 on side of razer naga trigger 'hold state' and release on second press
+
+
+
+; ======================
+; STATE
+; ======================
+
+ChordHeld := false
+
+; ======================
+; MAIN TOGGLE (3)
+; ======================
+
+$3::
+{
+    global ChordHeld
+
+    if (!ChordHeld)
+    {
+        Send("{Blind}{3 down}")
+        ChordHeld := true
+    }
+    else
+    {
+        Send("{Blind}{3 up}")
+        ChordHeld := false
+    }
+}
+
+; ======================
+; FORCE RELEASE FUNCTION
+; ======================
+
+ChordClawResetChord()
+{
+    global ChordHeld
+
+    if (ChordHeld)
+    {
+        ChordHeld := false
+        Sleep(10)
+        Send("{Blind}{3 up}")
+    }
+}
+
+; ======================
+; CANCEL CONDITIONS
+; ======================
+
+~RButton::
+{
+    ChordClawResetChord()
+}
+
+; keys 1–9 cancel
+~1::ChordClawResetChord()
+~2::ChordClawResetChord()
+~4::ChordClawResetChord()
+~5::ChordClawResetChord()
+~6::ChordClawResetChord()
+~7::ChordClawResetChord()
+~8::ChordClawResetChord()
+~9::ChordClawResetChord()
