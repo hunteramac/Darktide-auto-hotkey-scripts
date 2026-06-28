@@ -56,19 +56,20 @@ $3::
 
     if (!ChordHeld)
     {
-        Send("{Blind}{3 down}")
+        Send("{3 down}")
         ChordHeld := true
     }
     else
     {
-        Send("{Blind}{3 up}")
+        ; put the claw away without triggering an attack
+        SoundBeep(1000, 50) ; confirm trigger
         ChordHeld := false
+        Send("{RButton}") ; cancel the chord claw hold
+        Sleep(20)
+        Send("{3 up}") ; now it's no longer held, release ability button
     }
 }
 
-; ======================
-; FORCE RELEASE FUNCTION
-; ======================
 
 ChordClawResetChord()
 {
@@ -82,6 +83,18 @@ ChordClawResetChord()
     }
 }
 
+ReleaseChord()
+{
+    global ChordHeld
+
+    if (ChordHeld)
+    {
+        Send("{Blind}{3 up}")
+        ChordHeld := false
+    }
+}
+
+
 ; ======================
 ; CANCEL CONDITIONS
 ; ======================
@@ -89,6 +102,11 @@ ChordClawResetChord()
 ~RButton::
 {
     ChordClawResetChord()
+}
+
+~LButton::
+{
+    ReleaseChord()
 }
 
 ; keys 1–9 cancel
