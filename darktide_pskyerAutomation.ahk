@@ -15,8 +15,7 @@ SendMode("Event")
 ; ======================
 
 StaveAutoPrimaryFire_Key := "F9"
-StaveAutoPrimaryFire_Key2 := "F8"
-StaveAutoQuellPrimaryFire_Key := "F7"
+StaveAutoQuellPrimaryFire_Key := "F8"
 
 InfernoSprintCancel_MinSpeed_Key := "Left"
 
@@ -28,7 +27,6 @@ SuspendScript_Key := "F10"
 ; ======================
 
 Hotkey(StaveAutoPrimaryFire_Key, StaveAutoPrimaryFire)
-Hotkey(StaveAutoPrimaryFire_Key2, StaveAutoPrimaryFire)
 Hotkey(StaveAutoQuellPrimaryFire_Key, StaveAutoQuellPrimaryFire)
 Hotkey(InfernoSprintCancel_MinSpeed_Key, InfernoSprintCancel_MinSpeed)
 
@@ -119,14 +117,12 @@ StaveAutoPrimaryFire(*)
     global MODE_INFERNO
 
     global StaveAutoPrimaryFire_Key
-    global StaveAutoPrimaryFire_Key2
 
     global Regular_PrimaryFire_Delay
     global Inferno_SprintCancel_Delay
     global Inferno_SprintCancel_Repeat
 
     while GetKeyState(StaveAutoPrimaryFire_Key, "P")
-    || GetKeyState(StaveAutoPrimaryFire_Key2, "P")
     {
         if (CurrentMode = MODE_REGULAR)
         {
