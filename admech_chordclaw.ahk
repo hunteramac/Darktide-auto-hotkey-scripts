@@ -62,7 +62,6 @@ $3::
     else
     {
         ; put the claw away without triggering an attack
-        SoundBeep(1000, 50) ; confirm trigger
         ChordHeld := false
         Send("{RButton}") ; cancel the chord claw hold
         Sleep(20)
