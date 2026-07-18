@@ -42,8 +42,8 @@ Hotkey(SuspendScript_Key, ToggleSuspend)
 
 Regular_PrimaryFire_Delay := 200
 
-Regular_QuellHold := 150
-Regular_QuellLoop := 250
+Regular_QuellHold := 180
+Regular_QuellLoop := 220
 
 Inferno_QuellHold := 150
 Inferno_QuellLoop := 120
