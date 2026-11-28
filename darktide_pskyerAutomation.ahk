@@ -40,10 +40,10 @@ Hotkey(SuspendScript_Key, ToggleSuspend)
 ; TIMINGS
 ; ======================
 
-Regular_PrimaryFire_Delay := 200
+Regular_PrimaryFire_Delay := 0
 
-Regular_QuellHold := 180
-Regular_QuellLoop := 220
+Regular_QuellHold := 550
+Regular_QuellLoop := 50
 
 Inferno_QuellHold := 150
 Inferno_QuellLoop := 120
@@ -62,7 +62,7 @@ MODE_REGULAR := 1
 MODE_INFERNO := 2
 
 ; Default to most likely stave in use.
-CurrentMode := MODE_INFERNO
+CurrentMode := MODE_REGULAR
 
 ; ======================
 ; MODE SWITCHING
